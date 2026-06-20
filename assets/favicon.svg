@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="CompositionReasoning favicon">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c2945"/>
+      <stop offset="1" stop-color="#1482a5"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#g)"/>
+  <circle cx="32" cy="40" r="8" fill="#fff" opacity=".95"/>
+  <circle cx="64" cy="28" r="8" fill="#fff" opacity=".85"/>
+  <circle cx="96" cy="40" r="8" fill="#fff" opacity=".95"/>
+  <circle cx="42" cy="88" r="8" fill="#fff" opacity=".9"/>
+  <circle cx="86" cy="88" r="8" fill="#fff" opacity=".9"/>
+  <path d="M32 40 64 28 96 40M32 40l10 48M96 40 86 88M64 28 42 88M64 28l22 60" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+</svg>

@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CompositionalReasoning | From Reasoning Traces to Reusable Modules: Understanding Compositional Generalization in Language Model Reasoning</title>
+  <meta name="description" content="A project page for understanding compositional generalization in language model reasoning: SFT supplies compound trajectories; RL turns them into reusable modules." />
+  <meta property="og:title" content="CompositionalReasoning | From Reasoning Traces to Reusable Modules" />
+  <meta property="og:description" content="Understanding compositional generalization in language model reasoning." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/poster/og-image.jpg" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <nav class="nav" aria-label="Primary navigation">
+      <!-- <a class="brand" href="#top" aria-label="Go to top">
+        <span class="brand-mark">CR</span>
+        <span class="brand-text">CompositionalReasoning</span>
+      </a> -->
+      <div>
+        <a class="button primary" href="https://arxiv.org/abs/2606.18089" target="_blank">Paper link</a>
+      </div>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <div class="nav-links" id="nav-links">
+        <a href="#motivation">Motivation</a>
+        <a href="#theory">Theory</a>
+        <a href="#experimental_design">Experimental Design</a>
+        <a href="#findings">Findings</a>
+        <!-- <a href="#poster">Poster</a> -->
+        <a href="#citation">Citation</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow" style="font-size: 3rem">ICML 2026</p>
+        <h1>From Reasoning Traces to Reusable Modules:</h1>
+        <p class="subtitle">Understanding Compositional Generalization in Language Model Reasoning</p>
+        <p class="authors">
+          Lingjing Kong* · Xin Liu* · Guangyi Chen · Martin Q. Ma · Xiangchen Song · Yuekai Sun · Mikhail Yurochkin · Taylor W. Killian · Ruslan Salakhutdinov · Kun Zhang · Eric P. Xing · Zhengzhong Liu
+        </p>
+        <p class="note">*Equal contribution · Correspondence to: <a href="mailto:lingjink@cs.cmu.edu">lingjink@cs.cmu.edu</a></p>
+        <aside class="claim-card" aria-label="Main claim">
+            <span class="claim-label">Main claim</span>
+            <p>- SFT supplies compound reasoning trajectories; <br/>- RL turns them into reusable modules that recombine on novel tasks.</p>
+            <!-- <div class="claim-stats">
+            <div><strong>24</strong><span>skills</span></div>
+            <div><strong>10</strong><span>routers</span></div>
+            <div><strong>+40.3</strong><span>avg. RL gain</span></div>
+            </div> -->
+        </aside>
+        <!-- <div class="hero-actions" aria-label="Project actions">
+          <a class="button primary" href="assets/poster/poster.pdf">Download poster PDF</a>
+          <a class="button" href="#poster">View poster</a>
+          <span class="button muted" title="Replace this placeholder with the paper link when ready">Paper link TODO</span>
+          <span class="button muted" title="Replace this placeholder with the code link when ready">Code link TODO</span>
+        </div> -->
+      </div>
+    </section>
+
+    <section class="logo-strip" aria-label="Affiliations">
+      <img src="assets/logos/cmu.png" alt="Carnegie Mellon University logo" />
+      <img src="assets/logos/mbzuai.svg" alt="MBZUAI logo" />
+      <img src="assets/logos/mbzuai-ifm.png" alt="Institute of Foundation Models logo" />
+      <img src="assets/logos/michigan.png" alt="University of Michigan logo" />
+    </section>
+  </header>
+
+  <main id="main">
+    <section class="section reveal" id="motivation">
+      <div class="section-heading">
+        <p class="section-kicker">Motivation</p>
+        <h2>Why does SFT → RL improve reasoning?</h2>
+      </div>
+      <div class="two-column">
+        <article class="card flow-card">
+          <h3>SFT: imitation pressure</h3>
+          <div class="mini-flow" aria-label="SFT flow: prompt to golden trace to answer">
+            <span>Prompt</span><i></i><span>Golden trace</span><i></i><span>Answer</span>
+          </div>
+          <p>Canonical demonstrations can solve the supervised task, but they may keep latent modules (skills, routing mechanisms) entangled inside a single golden trace.</p>
+          <!-- Latent modules stay entangled. -->
+        </article>
+        <article class="card flow-card accent-card">
+          <h3>RL: exploration plus reward</h3>
+          <div class="branch-flow" aria-label="RL flow: prompt to multiple traces to reward">
+            <span>Prompt</span>
+            <i aria-hidden="true"></i>
+            <div class="branches"><b>Trace A</b><b>Trace B</b><b>Trace C</b></div>
+            <i aria-hidden="true"></i>
+            <span>Reward</span>
+          </div>
+          <p>Reward-conditioned trajectory variation exposes local cues, valid choices, and interfaces that make latent modules identifiable.</p>
+        </article>
+      </div>
+      <!-- <div class="definition-panel">
+        <p><strong>Compositional generalization</strong> means matching the true trace distribution on novel recombinations outside the training support.</p>
+        <p><strong>Latent selections</strong> act as reusable modules: once identified, they can be recombined for deeper or previously unseen traces.</p>
+      </div> -->
+    </section>
+
+    <section class="section reveal" id="theory">
+      <div class="section-heading">
+        <p class="section-kicker">Model and theory</p>
+        <!-- <h2>Identification enables composition</h2> -->
+      </div>
+      <div class="two-column">
+        <article class="card figure-card">
+          <h3>Hierarchical latent selection model</h3>
+          <img class="diagram-image" src="assets/figures/hierarchical-latent-selection.svg" alt="Hierarchical latent selection model diagram" data-zoom style="max-width: 80%;margin: 0 auto;" />
+          <p class="caption"><em>P</em> induces discrete latent selections <em>S</em> ; <br/><em>S</em> generate the observed reasoning trace <em>D</em> .</p>
+        </article>
+        <article class="card theory-pipeline">
+          <h3>Theory: identification -> composition</h3>
+          <img class="diagram-image" src="assets/figures/Theory.png" alt="Theory: identification -> composition diagram" data-zoom />
+          <!-- <div class="pipeline">
+            <div class="pipeline-node">SFT trajectories</div>
+            <div class="pipeline-step"><span>Decomposition<br><small>Thm 1</small></span></div>
+            <div class="pipeline-node filled">Reusable reasoning modules</div>
+            <div class="pipeline-step"><span>Composition<br><small>Thm 2</small></span></div>
+            <div class="pipeline-node">Novel compositions</div>
+          </div>
+          <div class="rl-boxes">
+            <div>
+              <strong>RL exposes</strong>
+              <p>Local cues, valid choices, and diverse contexts.</p>
+            </div>
+            <div>
+              <strong>RL recombines</strong>
+              <p>Familiar pieces through learned module interfaces.</p>
+            </div>
+          </div>
+          <p class="caption">RL is most useful when it creates new module neighborhoods and interfaces, not when it merely repeats the SFT support.</p> -->
+        </article>
+      </div>
+    </section>
+
+    <section class="section reveal" id="experimental_design">
+      <div class="section-heading">
+        <p class="section-kicker">Experimental design</p>
+        <h2>String transformations with controlled support</h2>
+        <p style="max-width: fit-content;">Synthetic tasks let us manipulate which modules and compositions are present during SFT and RL.</p>
+      </div>
+      <article class="card figure-card full-width">
+        <img src="assets/figures/experimental-design.jpg" alt="Experimental design for atomic skills, routing mechanisms, and out-of-distribution composition evaluation" data-zoom />
+        <div class="experiment-points">
+          <div style="grid-column: 1 / -1;">
+            <b>Two module types</b>: 24 skills (local operations) & 10 routing mechanisms (how intermediate results are selected & reused).<br/>
+            <b>Evaluation</b>: unseen compositions and deeper traces not observed during training. Composition depth <em>L</em> controls difficulty.
+
+        </div>
+          <!-- <div><strong>OOD evaluation</strong><span>Unseen compositions and deeper traces not observed during training.</span></div>
+          <div><strong>Difficulty knob</strong><span>Composition depth <em>L</em> controls how much recombination is required.</span></div> -->
+        </div>
+      </article>
+    </section>
+
+    <section class="section reveal" id="findings">
+      <div class="section-heading">
+        <p class="section-kicker">Results</p>
+        <h2>Four findings from controlled SFT/RL data</h2>
+      </div>
+
+      <div class="finding-stack">
+        <article class="finding card">
+          <div class="finding-copy">
+            <span class="finding-index">Finding 1</span>
+            <h3>RL decomposes traces into atoms and recombines them for generalization.</h3>
+            <p class="takeaway"><b>Table:</b> Average accuracy advantage of RL over SFT.</p>
+            <p class="takeaway"><b>Left figure:</b> Much larger gains on unseen than seen compositions (<em>L</em>=<em>L</em><sub>train</sub>=3).</p>
+            <p class="takeaway"><b>Right figure:</b> Effect of RL data structure on OOD compound traces (<em>L</em>=4).</p>
+            <table class="result-table">
+              <thead><tr><th>Training setting</th><th>Accuracy</th><th>Gain</th></tr></thead>
+              <tbody>
+                <tr><td>SFT baseline</td><td>4.8%</td><td>—</td></tr>
+                <tr><td>SFT + RL, atomic modules</td><td>14.8%</td><td>+10.0</td></tr>
+                <tr><td>SFT + RL, compound traces</td><td>42.6%</td><td>+37.8</td></tr>
+                <tr><td>Compound advantage</td><td>—</td><td>+27.8</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="finding-figures two-figures">
+            <img src="assets/figures/finding1-depth.jpg" alt="Average accuracy advantage of RL over SFT by depth" data-zoom />
+            <img src="assets/figures/finding1-seen-unseen.jpg" alt="RL gains on seen and unseen compositions" data-zoom />
+          </div>
+        </article>
+
+        <article class="finding card">
+          <div class="finding-copy">
+            <span class="finding-index">Finding 2</span>
+            <h3>Skill composability requires combinational exposure during RL.</h3>
+            <p>When held-out skills are reintroduced, composed examples repair generalization better than atom-only examples.</p>
+            <p class="takeaway">Composability is learned at interfaces: the model must see components inside composed contexts, not only in isolation.</p>
+          </div>
+          <div class="finding-figures">
+            <img src="assets/figures/finding2-composability.jpg" alt="Skill composability curves under different reintroduction settings" data-zoom />
+          </div>
+        </article>
+
+        <article class="finding card">
+          <div class="finding-copy">
+            <span class="finding-index">Finding 3</span>
+            <h3>Routing mechanisms are learned like skills.</h3>
+            <!-- <p>The missing capability is often not an operation itself, but the way operations connect. Routing mechanisms need exposure and reward signals just like local skills.</p> -->
+            <p class="takeaway">Practical connection: many reasoning failures are missing ways to connect operations, not missing operations.</p>
+          </div>
+          <div class="finding-figures">
+            <img src="assets/figures/finding3-routing.jpg" alt="Routing mechanism learning curves for seen and unseen compositions" data-zoom />
+          </div>
+        </article>
+
+        <article class="finding card">
+          <div class="finding-copy">
+            <span class="finding-index">Finding 4</span>
+            <h3>The distribution relationship between SFT and RL data matters.</h3>
+            <p class="takeaway"><b>Top figure:</b> RL works best when it explores beyond SFT support.</p>
+            <p class="takeaway"><b>Bottom figure:</b> SFT should cover the atomic inventory through compositional traces.</p>
+            <!-- <p class="takeaway">The useful pairing is not simply “more SFT” or “more RL”; it is SFT coverage plus RL exploration beyond that support.</p> -->
+          </div>
+          <div class="finding-figures two-figures vertical">
+            <img src="assets/figures/finding4-pairing-top.jpg" alt="Accuracy under different SFT and RL distribution relationships" data-zoom />
+            <img src="assets/figures/finding4-support-bottom.jpg" alt="Accuracy when SFT covers atomic inventory through compositional traces" data-zoom />
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- <section class="section reveal" id="implications">
+      <div class="section-heading">
+        <p class="section-kicker">Takeaway</p>
+        <h2>Design RL data for modules and interfaces</h2>
+      </div>
+      <div class="takeaway-grid">
+        <article class="takeaway-card">
+          <span>01</span>
+          <h3>Cover the inventory</h3>
+          <p>Use SFT trajectories that contain the atomic skill and routing inventory, preferably inside compound traces.</p>
+        </article>
+        <article class="takeaway-card">
+          <span>02</span>
+          <h3>Vary local neighborhoods</h3>
+          <p>Use RL to create reward-conditioned alternatives that expose the same module in different contexts.</p>
+        </article>
+        <article class="takeaway-card">
+          <span>03</span>
+          <h3>Train interfaces</h3>
+          <p>Make compositions explicit enough for the model to learn how intermediate results are selected and reused.</p>
+        </article>
+      </div>
+    </section> -->
+
+    <!-- <section class="section reveal" id="poster">
+      <div class="section-heading">
+        <p class="section-kicker">Poster</p>
+        <h2>Full poster preview</h2>
+        <p>Use this as the visual source of truth; the website above reflows the same claims, structure, and figures for web reading.</p>
+      </div>
+      <div class="poster-frame">
+        <a href="assets/poster/poster.png" aria-label="Open high resolution poster image">
+          <img src="assets/poster/poster-preview.webp" alt="Full poster for From Reasoning Traces to Reusable Modules" />
+        </a>
+      </div>
+      <div class="center-actions">
+        <a class="button primary" href="assets/poster/poster.pdf">Download PDF</a>
+        <a class="button" href="assets/poster/poster.png">Open high-resolution PNG</a>
+      </div>
+    </section> -->
+
+    <section class="section reveal" id="citation">
+      <div class="section-heading">
+        <p class="section-kicker">Citation</p>
+        <!-- <h2>BibTeX placeholder</h2>
+        <p>Replace the venue, year, and identifier fields with the final paper metadata.</p> -->
+      </div>
+      <div class="citation-box">
+<pre id="bibtex">@misc{kong2026reasoningtracesreusablemodules,
+      title={From Reasoning Traces to Reusable Modules: Understanding Compositional Generalization in Language Model Reasoning}, 
+      author={Lingjing Kong and Xin Liu and Guangyi Chen and Martin Q. Ma and Xiangchen Song and Yuekai Sun and Mikhail Yurochkin and Taylor W. Killian and Ruslan Salakhutdinov and Kun Zhang and Eric P. Xing and Zhengzhong Liu},
+      year={2026},
+      eprint={2606.18089},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG},
+      url={https://arxiv.org/abs/2606.18089}, 
+}</pre>
+        <button class="button copy-button" type="button" data-copy-target="bibtex">Copy BibTeX</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 · From Reasoning Traces to Reusable Modules</p>
+    <p><a href="#top">Back to top</a></p>
+  </footer>
+
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Figure preview" hidden>
+    <button type="button" class="lightbox-close" aria-label="Close figure preview">×</button>
+    <img alt="" />
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
